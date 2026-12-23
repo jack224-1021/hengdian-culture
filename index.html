@@ -399,4 +399,36 @@ header a{text-decoration:none}.md\:hidden{display:none}
 })();
 </script>
 </body>
+  
+
 </html>
+
+<script>
+(function(){
+var arts=document.querySelectorAll('#books article');
+if(!arts.length)return;
+var card=arts[1].cloneNode(true);
+var intro='選錯案、讀錯文件、寫給自己看——投標新手最常見的三個坑，本書一次拆解。從選案五維評估、招標文件地雷判讀、服務建議書撰寫，到簡報答詢、財務期望值試算，建立一套系統化的投標流程，讓第一次投標就有章法。本書提供投標方法與實務經驗，不保證得標。';
+card.querySelectorAll('*').forEach(function(el){if(el.children.length===0&&el.textContent.length>60)el.textContent=intro;});
+var walker=document.createTreeWalker(card,NodeFilter.SHOW_TEXT);var n;
+while(n=walker.nextNode()){n.textContent=n.textContent.replace('如何撰寫服務建議書（附政府採購法精裝版）','第一次投標就上手（繁體中文版）').replace('99 頁','80 頁');}
+var sel=document.querySelector('#order select');
+var opt=document.createElement('option');opt.textContent='第一次投標就上手（繁體中文版）（直售 NT$359）';opt.value=opt.textContent;
+if(sel)sel.insertBefore(opt,sel.options[sel.options.length-1]);
+card.querySelectorAll('a').forEach(function(a){
+if(a.href.indexOf('shopee.tw')>-1){a.href='https://shopee.tw/%E7%AC%AC%E4%B8%80%E6%AC%A1%E6%8A%95%E6%A8%99%E5%B0%B1%E4%B8%8A%E6%89%8B-%E9%9B%BB%E5%AD%90%E6%9B%B8%E7%B9%81%E4%B8%AD%E7%89%88-80%E9%A0%81-%E6%8A%95%E6%A8%99%E6%A8%99%E6%A1%88-%E6%9C%8D%E5%8B%99%E5%BB%BA%E8%AD%B0%E6%9B%B8-%E6%94%BF%E5%BA%9C%E6%8E%A1%E8%B3%BC-%E6%81%92%E5%85%B8-i.1310270.57273527839';}
+else{a.setAttribute('data-book',opt.textContent);a.addEventListener('click',function(){if(sel)sel.value=opt.textContent;});}
+});
+var btn=card.querySelector('button');
+if(btn){btn.setAttribute('data-preview','firstbid');btn.addEventListener('click',function(){
+var modal=document.getElementById('previewModal'),grid=document.getElementById('previewGrid'),title=document.getElementById('previewTitle');
+title.textContent='第一次投標就上手（繁體中文版）';
+var labels=['封面','目錄','精華試讀','精華試讀','精華試讀','精華試讀','精華試讀','精華試讀','精華試讀','精華試讀'];
+grid.innerHTML=labels.map(function(lb,i){var src='preview/'+String(i+1).padStart(2,'0')+'.jpg';return '<figure><img src="'+src+'" alt="第一次投標就上手 '+lb+'" loading="lazy" tabindex="0" role="button" aria-label="放大看'+lb+'" data-src="'+src+'"><figcaption>'+lb+'</figcaption></figure>';}).join('');
+grid.querySelectorAll('img').forEach(function(img){img.addEventListener('click',function(){window.open(img.getAttribute('data-src'),'_blank');});});
+modal.classList.add('open');document.body.style.overflow='hidden';
+});}
+var target=arts[arts.length-2];
+target.parentNode.insertBefore(card,target);
+})();
+</script>

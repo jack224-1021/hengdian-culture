@@ -1,0 +1,24 @@
+name: unzip-preview
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip preview images
+        run: |
+          mkdir -p preview tmp-unzip
+          unzip -o preview/preview-new.zip -d tmp-unzip
+          find tmp-unzip -type f -name '*.jpg' -exec cp -f {} preview/ \;
+          rm -rf tmp-unzip preview/preview-new.zip
+          ls preview | wc -l
+      - name: Commit images
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add preview
+          git diff --cached --quiet || git commit -m '解壓新書 preview 試讀圖60張'
+          git push

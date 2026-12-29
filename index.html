@@ -276,6 +276,18 @@ header a{text-decoration:none}.md\:hidden{display:none}
     var name=document.getElementById('giftName').value.trim();
     var srcEl=document.getElementById('giftSource');
     var marketing=gf.querySelector('input[name="同意接收新書與活動訊息"]');
+    // 領書名單同步寫入恒典私人後台（Apps Script v2）；失敗不影響本頁下載與寄信備援
+    try{
+      var _ep=(window.RADAR_ANALYTICS_ENDPOINT||'').trim();
+      var _q=new URLSearchParams(location.search);
+      if(window.hdTrack)window.hdTrack('lead_capture');
+      if(_ep)fetch(_ep,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},keepalive:true,
+        body:JSON.stringify({type:'lead',name:name,email:email,
+          source:srcEl?srcEl.value:'官網心經免費領取',
+          marketing:!!(marketing&&marketing.checked),
+          utm_source:_q.get('utm_source')||'',utm_medium:_q.get('utm_medium')||'',
+          utm_campaign:_q.get('utm_campaign')||''})});
+    }catch(e){}
     var box=document.getElementById('giftSuccess');
     box.hidden=false; box.scrollIntoView({behavior:'smooth',block:'center'});
     var st=document.getElementById('giftStatus');

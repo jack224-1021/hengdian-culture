@@ -233,7 +233,7 @@ header a{text-decoration:none}.md\:hidden{display:none}
 <p class="text-xs tracking-[0.3em] text-[#A68954] font-semibold mb-3">免費領取</p>
 <h2 class="text-2xl lg:text-3xl font-bold mb-4" style="font-family:'Noto Serif TC',serif;color:#14273E">《心經白話註釋》全書免費領取</h2>
 <img src="preview/heart-1.jpg" alt="心經白話註釋封面" width="180" style="width:180px;max-width:60vw;border-radius:12px;display:block;margin:0 auto 1.25rem;box-shadow:0 16px 36px rgba(58,44,28,.28);border:1px solid rgba(185,151,91,.5)">
-<p class="text-slate-600 leading-relaxed mb-3">心煩的時候，先讀二百六十字。留下 email，系統會自動寄出《心經白話註釋》83 頁全書 PDF（玄奘譯本・逐句講解，附真實地圖玄奘西行路線圖、抄經描紅與誦經功課打卡表），並附一組<strong>官網買其他書 9 折折扣碼</strong>，感謝您把這份心意延續下去。</p>
+<p class="text-slate-600 leading-relaxed mb-3">心煩的時候，先讀二百六十字。留下 email，送出後立即顯示《心經白話註釋》83 頁全書 PDF 下載，並寄一份到您的信箱（玄奘譯本・逐句講解，附真實地圖玄奘西行路線圖、抄經描紅與誦經功課打卡表），並附一組<strong>官網買其他書 9 折折扣碼</strong>，感謝您把這份心意延續下去。</p>
 <p class="text-sm text-slate-500 leading-relaxed mb-6">不必購買、不必匯款。想支持我們繼續出書的朋友，也可以在蝦皮以 NT$199 購買同一本書；內容完全相同，隨喜選擇。在蝦皮購買《心經白話註釋》，我們會以恒典文化的名義捐款給弱勢團體，讓這份心意幫助更多需要的人。</p>
 <form id="heartGiftForm" action="https://formsubmit.co/vanns123@gmail.com" method="POST" class="order-card p-6 sm:p-8 space-y-4" style="text-align:left;max-width:560px;margin:0 auto">
 <input type="hidden" name="_subject" value="【心經免費領取】領書名單">
@@ -248,7 +248,14 @@ header a{text-decoration:none}.md\:hidden{display:none}
 <label class="consent"><input type="checkbox" name="同意接收新書與活動訊息" value="同意"><span>我願意偶爾收到恒典文化新書與活動訊息（選填，可隨時回覆取消）。</span></label>
 <button type="submit" class="book-btn-direct w-full" style="padding:.95rem 1.5rem;font-size:1rem">免費領取全書 PDF＋9 折碼</button>
 <p id="giftStatus" class="text-sm text-center text-slate-600" role="status"></p>
-<p class="text-xs text-center text-slate-500 leading-relaxed">送出後請到信箱收信（若沒看到，請查看垃圾郵件匣）。我們不會把您的 email 提供給第三人。</p>
+<div id="giftSuccess" hidden style="background:#f3f8f0;border:1px solid #9db98a;border-radius:12px;padding:1rem;text-align:center">
+<p style="font-weight:800;color:#2e5d2a;margin-bottom:.5rem">✅ 領取成功！《心經白話註釋》全書在這裡</p>
+<a href="downloads/heart-sutra-plain-language.pdf" download class="book-btn-direct" style="display:inline-block;padding:.8rem 1.4rem;margin:.25rem">下載全書 PDF（83 頁）</a>
+<p style="margin:.6rem 0 .2rem">官網買其他書 9 折折扣碼：<strong style="font-size:1.15rem;letter-spacing:.08em">XINJING9</strong></p>
+<p class="text-xs text-slate-500">在下方直售訂購表單「折扣碼」欄輸入即可（與直售 9 折相同，不重複疊加）。下載連結也會寄到您的信箱，請一併查收垃圾郵件匣。</p>
+<p id="giftMailFallback" class="text-xs" style="margin-top:.5rem"></p>
+</div>
+<p class="text-xs text-center text-slate-500 leading-relaxed">送出後本頁立即顯示下載連結與 9 折碼，也會寄到您的信箱（若沒看到，請查看垃圾郵件匣）。我們不會把您的 email 提供給第三人。</p>
 </form>
 <div class="mt-6 flex flex-wrap justify-center gap-3">
 <button type="button" class="book-btn-preview" data-preview="heart">先看 10 頁精華試讀</button>
@@ -262,9 +269,38 @@ header a{text-decoration:none}.md\:hidden{display:none}
   var src=[q.get('utm_source'),q.get('utm_medium'),q.get('utm_campaign')].filter(Boolean).join('/');
   var cp=q.get('coupon'); if(cp){var c=document.getElementById('orderCoupon'); if(c){c.value=cp; c.dispatchEvent(new Event('input'));}}
   if(src){var el=document.getElementById('giftSource'); if(el) el.value='官網心經免費領取（'+src+'）';}
+  var gf=document.getElementById('heartGiftForm');
+  if(gf){gf.addEventListener('submit',function(e){
+    e.preventDefault();
+    var email=document.getElementById('giftEmail').value.trim();
+    var name=document.getElementById('giftName').value.trim();
+    var srcEl=document.getElementById('giftSource');
+    var marketing=gf.querySelector('input[name="同意接收新書與活動訊息"]');
+    var box=document.getElementById('giftSuccess');
+    box.hidden=false; box.scrollIntoView({behavior:'smooth',block:'center'});
+    var st=document.getElementById('giftStatus');
+    st.textContent='✅ 已領取成功，下載連結與 9 折碼就在下方；信件寄送中。';
+    var payload={_subject:'【心經免費領取】領書名單',_template:'table',_captcha:'false',
+      _autoresponse:'阿彌陀佛，感謝您領取《心經白話註釋》電子書。\n\n全書 PDF 下載（83 頁）：https://jack224-1021.github.io/hengdian-culture/downloads/heart-sutra-plain-language.pdf\n\n官網買其他書 9 折折扣碼：XINJING9（與直售 9 折相同，不重複疊加）。\n\n恒典文化 敬上',
+      email:email,'稱呼':name||'（未填）','來源':srcEl?srcEl.value:'官網心經免費領取',
+      '同意接收新書與活動訊息':(marketing&&marketing.checked)?'同意':'未勾選'};
+    var ctrl=('AbortController' in window)?new AbortController():null;
+    var timer=ctrl?setTimeout(function(){ctrl.abort();},8000):null;
+    fetch('https://formsubmit.co/ajax/vanns123@gmail.com',{method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify(payload),signal:ctrl?ctrl.signal:undefined})
+    .then(function(r){if(timer)clearTimeout(timer); if(!r.ok)throw new Error(r.status);
+      st.textContent='✅ 已領取成功，信件也已寄出，請查收信箱（及垃圾郵件匣）。';})
+    .catch(function(){ if(timer)clearTimeout(timer);
+      st.textContent='✅ 已領取成功，下載連結與 9 折碼就在下方。寄信服務暫時忙碌，信件可能延遲，請先用本頁下載。';
+      var fb=document.getElementById('giftMailFallback');
+      var body=encodeURIComponent('心經免費領取名單\n稱呼：'+(name||'（未填）')+'\nEmail：'+email+'\n來源：'+(srcEl?srcEl.value:'官網'));
+      fb.innerHTML='想讓我們收到您的領書紀錄，可點此備援寄送：<a style="color:#8E6F3E;font-weight:700" href="mailto:vanns123@gmail.com?subject='+encodeURIComponent('【心經免費領取】領書名單')+'&body='+body+'">寄送領書紀錄給恒典文化</a>';
+    });
+  });}
   if(q.get('gift')==='done'){
     var st=document.getElementById('giftStatus');
-    if(st) st.textContent='✅ 已送出！全書 PDF 與 9 折碼已寄到您的信箱，請查收（也看一下垃圾郵件匣）。';
+    if(st) st.textContent='✅ 已送出！全書 PDF 與 9 折碼在下方，也已寄到您的信箱。'; var bx=document.getElementById('giftSuccess'); if(bx) bx.hidden=false;
   }
 })();
 </script>
@@ -375,7 +411,8 @@ header a{text-decoration:none}.md\:hidden{display:none}
       status.textContent = '✅ 訂購已送出！我們將以 email 回覆確認與匯款帳號，請留意收件匣。';
       e.target.reset();
     } catch (err) {
-      status.textContent = '傳送未成功，請稍後再試，或改以蝦皮連結購買。';
+      var lines=Object.keys(data).filter(function(k){return k[0]!=='_';}).map(function(k){return k+'：'+data[k];}).join('\n');
+      status.innerHTML='傳送服務暫時忙碌，訂單尚未送出。請點此備援寄送，我們收到一樣處理：<a style="color:#8E6F3E;font-weight:800" href="mailto:vanns123@gmail.com?subject='+encodeURIComponent(data._subject)+'&body='+encodeURIComponent(lines)+'">用 email 寄出訂購資料</a>，或改以蝦皮連結購買。';
     } finally {
       btn.disabled = false; btn.textContent = '送出直售訂購';
     }
